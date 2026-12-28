@@ -50,10 +50,6 @@
       box-shadow: 0 0 24px rgba(139, 92, 246, 0.35), 0 0 0 1px rgba(139, 92, 246, 0.5);
     }
 
-    .glow-gold {
-      box-shadow: 0 0 28px rgba(245, 158, 11, 0.32), 0 0 0 1px rgba(245, 158, 11, 0.45);
-    }
-
     .btn-spin {
       background: linear-gradient(135deg, #10b981 0%, #059669 48%, #f59e0b 100%);
       box-shadow:
@@ -102,7 +98,6 @@
       animation: revealPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Custom sleek scrollbar for history list */
     .custom-scroll::-webkit-scrollbar {
       width: 6px;
     }
@@ -121,7 +116,6 @@
 </head>
 <body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-    <!-- Header -->
     <header class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6 sm:mb-8">
       <div class="text-center md:text-left">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold tracking-wider uppercase mb-2">
@@ -133,17 +127,10 @@
         </h1>
       </div>
 
-      <!-- Sound Toggle & Excluded Badge -->
       <div class="flex items-center gap-3">
         <button id="soundToggle" type="button" aria-label="Toggle Sound"
           class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-sm font-medium text-slate-200 transition active:scale-95">
-          <span id="soundIcon" class="text-amber-400">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-            </svg>
-          </span>
+          <span id="soundIcon" class="text-amber-400"></span>
           <span id="soundLabel">Sound: ON</span>
         </button>
 
@@ -155,16 +142,13 @@
       </div>
     </header>
 
-    <!-- Main Grid -->
     <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- Left / Center Spinner Column -->
       <section class="lg:col-span-8 flex flex-col gap-6">
-        <!-- Source Filter Switch -->
         <div class="bg-[#131823]/90 rounded-2xl p-2 pixel-border flex flex-wrap items-center justify-center sm:justify-between gap-2">
           <span class="px-3 text-xs font-semibold uppercase tracking-wider text-slate-400 hidden sm:inline">Wiki Source</span>
           <div class="grid grid-cols-3 gap-1.5 w-full sm:w-auto" role="group" aria-label="Wiki source filter">
             <button data-source="both" type="button"
-              class="source-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border border-transparent bg-gradient-to-r from-emerald-500/20 via-amber-500/15 to-violet-500/20 text-white border-emerald-400/40">
+              class="source-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border bg-gradient-to-r from-emerald-500/20 via-amber-500/15 to-violet-500/20 text-white border-emerald-400/40">
               Both
             </button>
             <button data-source="terraria" type="button"
@@ -178,12 +162,9 @@
           </div>
         </div>
 
-        <!-- Roulette / Slot Card -->
         <div id="slotCard" class="bg-[#131823]/95 rounded-3xl p-6 sm:p-8 pixel-border relative overflow-hidden transition-all duration-300">
-          <!-- Subtle top accent bar -->
           <div id="accentBar" class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-amber-400 to-violet-500"></div>
 
-          <!-- Category Reel -->
           <div class="flex flex-col items-center text-center mb-6">
             <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Category Reel</span>
             <div id="categoryReel"
@@ -192,7 +173,6 @@
             </div>
           </div>
 
-          <!-- Result Display Area -->
           <div class="bg-slate-950/80 rounded-2xl border border-slate-800 p-6 sm:p-8 text-center min-h-[220px] flex flex-col items-center justify-center relative">
             <div id="wikiBadge" class="hidden mb-3 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border"></div>
 
@@ -204,36 +184,23 @@
               Spins through 12 categories, then pulls a real random page directly from the official Terraria or Calamity wiki.
             </p>
 
-            <!-- Wiki Categories Chips -->
             <div id="wikiCategories" class="flex flex-wrap items-center justify-center gap-2 max-w-xl"></div>
 
-            <!-- Action Buttons on Result Card -->
             <div id="resultActions" class="hidden flex-wrap items-center justify-center gap-3 mt-6">
               <a id="openWikiBtn" href="#" target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-semibold text-sm transition active:scale-95">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                  <polyline points="15 3 21 3 21 9"></polyline>
-                  <line x1="10" y1="14" x2="21" y2="3"></line>
-                </svg>
                 Open Wiki Page
               </a>
 
               <button id="excludeBtn" type="button"
                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/45 text-rose-300 font-semibold text-sm transition active:scale-95">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-                </svg>
                 Exclude / Skip
               </button>
             </div>
 
-            <!-- Inline Error / Status Message -->
             <div id="statusMsg" class="hidden mt-4 text-xs font-medium text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-1.5"></div>
           </div>
 
-          <!-- Big SPIN Button -->
           <div class="mt-7 flex flex-col items-center">
             <button id="spinBtn" type="button"
               class="btn-spin w-full sm:w-auto sm:min-w-[260px] px-10 py-4 rounded-2xl font-pixel text-sm sm:text-base text-slate-950 font-bold tracking-wider uppercase flex items-center justify-center gap-3 cursor-pointer">
@@ -244,7 +211,6 @@
         </div>
       </section>
 
-      <!-- Right Sidebar: History -->
       <aside class="lg:col-span-4 bg-[#131823]/95 rounded-3xl p-5 sm:p-6 pixel-border flex flex-col max-h-[640px]">
         <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
           <div>
@@ -266,17 +232,11 @@
     </main>
   </div>
 
-  <!-- Excluded Manager Modal -->
   <div id="excludedModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#131823] border border-violet-500/40 rounded-3xl max-w-lg w-full p-6 pixel-border max-h-[80vh] flex flex-col">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
         <h3 class="font-pixel text-xs text-violet-300">EXCLUDED PAGES</h3>
-        <button id="closeExcludedBtn" type="button" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+        <button id="closeExcludedBtn" type="button" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition">✕</button>
       </div>
       <p class="text-xs text-slate-400 mb-3">Any page you skip is saved in localStorage and skipped automatically on future spins.</p>
       <div id="excludedList" class="custom-scroll overflow-y-auto flex-1 flex flex-col gap-2 mb-4 min-h-[100px]"></div>
@@ -294,14 +254,12 @@
   </div>
 
   <script>
-    // Categories for the rapid roulette shuffle animation
     const REEL_CATEGORIES = [
       'Weapons', 'Accessories', 'Armor', 'Bosses',
       'Enemies', 'Critters', 'Furniture', 'Blocks',
       'Tools', 'Potions', 'Events', 'Miscellaneous'
     ];
 
-    // Real MediaWiki category titles with primary and fallback mappings per wiki
     const CATEGORY_MAP = {
       Weapons: {
         terraria: ['Weapon_items', 'Weapons'],
@@ -344,8 +302,8 @@
         calamity: ['Potion_items', 'Potions']
       },
       Events: {
-        terraria: ['Events'],
-        calamity: ['Events']
+        terraria: ['Events', 'Seasonal_events', 'Event_items'],
+        calamity: ['Events', 'Event_items', 'Boss_rush']
       },
       Miscellaneous: {
         terraria: ['Miscellaneous_items', 'Novelty_items', 'Items'],
@@ -353,70 +311,32 @@
       }
     };
 
-    // Strict filter to block overview, hub, guide, and disambiguation pages
-const EXACT_HUB_TITLES = new Set([
-  'events',
-  'miscellaneous',
-  'misc',
-  'items',
-  'weapons',
-  'accessories',
-  'armor',
-  'bosses',
-  'enemies',
-  'npcs',
-  'furniture',
-  'potions',
-  'buffs',
-  'debuffs',
-  'tools',
-  'blocks',
-  'critters',
-  'drills',
-  'pickaxes',
-  'hammers',
-  'axes',
-  'chainsaws',
-  'hamaxes',
-  'swords',
-  'broadswords',
-  'shortswords',
-  'bows',
-  'repeaters',
-  'guns',
-  'launchers',
-  'yoyos',
-  'flails',
-  'spears',
-  'boomerangs',
-  'wings',
-  'hooks',
-  'mounts',
-  'pets',
-  'minions',
-  'sentries',
-  'summoning items',
-]);
+    const EXACT_HUB_TITLES = new Set([
+      'events', 'event', 'miscellaneous', 'misc', 'items', 'weapons', 'accessories',
+      'armor', 'bosses', 'enemies', 'npcs', 'furniture', 'potions', 'buffs', 'debuffs',
+      'tools', 'blocks', 'critters', 'drills', 'pickaxes', 'hammers', 'axes',
+      'chainsaws', 'hamaxes', 'swords', 'broadswords', 'shortswords', 'bows',
+      'repeaters', 'guns', 'launchers', 'yoyos', 'flails', 'spears', 'boomerangs',
+      'wings', 'hooks', 'mounts', 'pets', 'minions', 'sentries', 'summoning items'
+    ]);
 
-function isValidEntry(title, categoryLabel) {
-  const lower = title.trim().toLowerCase();
-  const catLower = (categoryLabel || '').trim().toLowerCase();
-
-  if (!lower) return false;
-  if (EXACT_HUB_TITLES.has(lower)) return false;
-  if (lower === catLower || lower === catLower + 's') return false;
-  if (
-    lower.startsWith('category:') ||
-    lower.startsWith('guide:') ||
-    lower.startsWith('list of ') ||
-    lower.startsWith('historical ') ||
-    lower.endsWith('(disambiguation)')
-  ) {
-    return false;
-  }
-
-  return true;
-}
+    function isValidEntry(title, categoryLabel) {
+      const lower = String(title || '').trim().toLowerCase();
+      const catLower = String(categoryLabel || '').trim().toLowerCase();
+      if (!lower) return false;
+      if (EXACT_HUB_TITLES.has(lower)) return false;
+      if (catLower && lower === catLower) return false;
+      if (
+        lower.startsWith('category:') ||
+        lower.startsWith('guide:') ||
+        lower.startsWith('list of ') ||
+        lower.startsWith('historical ') ||
+        lower.endsWith('(disambiguation)')
+      ) {
+        return false;
+      }
+      return true;
+    }
 
     const WIKIS = {
       terraria: {
@@ -437,9 +357,7 @@ function isValidEntry(title, categoryLabel) {
       }
     };
 
-    // In-memory cache: key = `${wikiKey}:${categoryLabel}` -> { matchedCategory, members: [{pageid, title}] }
     const categoryCache = new Map();
-
     const STORAGE_EXCLUDED = 'tc_randomizer_excluded_v1';
     const STORAGE_HISTORY = 'tc_randomizer_history_v1';
     const STORAGE_SOUND = 'tc_randomizer_sound_v1';
@@ -452,7 +370,6 @@ function isValidEntry(title, categoryLabel) {
     let historyItems = loadJSON(STORAGE_HISTORY, []);
     let soundEnabled = loadJSON(STORAGE_SOUND, true);
 
-    // Lightweight Web Audio API synthesizer for slot clicks & reveal chime
     let audioCtx = null;
     function getAudioCtx() {
       if (!audioCtx) {
@@ -488,8 +405,7 @@ function isValidEntry(title, categoryLabel) {
       try {
         const ctx = getAudioCtx();
         if (!ctx) return;
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((freq, i) => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           const start = ctx.currentTime + i * 0.065;
@@ -520,7 +436,6 @@ function isValidEntry(title, categoryLabel) {
       } catch (_) {}
     }
 
-    // DOM refs
     const spinBtn = document.getElementById('spinBtn');
     const spinBtnText = document.getElementById('spinBtnText');
     const categoryReel = document.getElementById('categoryReel');
@@ -550,13 +465,10 @@ function isValidEntry(title, categoryLabel) {
     const excludedList = document.getElementById('excludedList');
     const clearExcludedBtn = document.getElementById('clearExcludedBtn');
 
-    // Update sound toggle UI
     function updateSoundUI() {
       soundLabel.textContent = soundEnabled ? 'Sound: ON' : 'Sound: OFF';
       soundIcon.className = soundEnabled ? 'text-amber-400' : 'text-slate-500';
-      soundIcon.innerHTML = soundEnabled
-        ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>'
-        : '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+      soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
     }
 
     soundToggle.addEventListener('click', () => {
@@ -566,7 +478,6 @@ function isValidEntry(title, categoryLabel) {
       if (soundEnabled) playTick(660);
     });
 
-    // Source toggle buttons
     document.querySelectorAll('.source-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         selectedSource = btn.dataset.source;
@@ -584,11 +495,10 @@ function isValidEntry(title, categoryLabel) {
       });
     });
 
-    // Pick which wiki to fetch from
-    function pickWiki() {
-      if (selectedSource === 'terraria') return WIKIS.terraria;
-      if (selectedSource === 'calamity') return WIKIS.calamity;
-      return Math.random() < 0.5 ? WIKIS.terraria : WIKIS.calamity;
+    function getWikiOrder() {
+      if (selectedSource === 'terraria') return [WIKIS.terraria];
+      if (selectedSource === 'calamity') return [WIKIS.calamity];
+      return Math.random() < 0.5 ? [WIKIS.terraria, WIKIS.calamity] : [WIKIS.calamity, WIKIS.terraria];
     }
 
     function isExcluded(wikiKey, title) {
@@ -596,7 +506,6 @@ function isValidEntry(title, categoryLabel) {
       return excludedItems.some(item => item.id === id);
     }
 
-    // Fetch all members of a specific MediaWiki category (with pagination & fallback titles)
     async function fetchCategoryMembers(wiki, categoryLabel) {
       const cacheKey = `${wiki.key}:${categoryLabel}`;
       if (categoryCache.has(cacheKey)) {
@@ -610,7 +519,6 @@ function isValidEntry(title, categoryLabel) {
         let cmcontinue = '';
         let pageCount = 0;
 
-        // Fetch up to 4 pages (2,000 items max per category) for fast, complete pools
         while (pageCount < 4) {
           const params = new URLSearchParams({
             action: 'query',
@@ -622,17 +530,12 @@ function isValidEntry(title, categoryLabel) {
             cmnamespace: '0',
             cmlimit: '500'
           });
-          if (cmcontinue) {
-            params.set('cmcontinue', cmcontinue);
-          }
+          if (cmcontinue) params.set('cmcontinue', cmcontinue);
 
           const res = await fetch(`${wiki.api}?${params.toString()}`);
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status} from ${wiki.name} wiki`);
-          }
+          if (!res.ok) throw new Error(`HTTP ${res.status} from ${wiki.name} wiki`);
           const data = await res.json();
-          const batch = data?.query?.categorymembers || [];
-          members.push(...batch);
+          members.push(...(data?.query?.categorymembers || []));
 
           if (data?.continue?.cmcontinue) {
             cmcontinue = data.continue.cmcontinue;
@@ -642,8 +545,9 @@ function isValidEntry(title, categoryLabel) {
           }
         }
 
-        if (members.length > 0) {
-          const result = { matchedCategory: catTitle.replace(/_/g, ' '), members };
+        const valid = members.filter(m => isValidEntry(m.title, categoryLabel));
+        if (valid.length > 0) {
+          const result = { matchedCategory: catTitle.replace(/_/g, ' '), members: valid };
           categoryCache.set(cacheKey, result);
           return result;
         }
@@ -652,66 +556,69 @@ function isValidEntry(title, categoryLabel) {
       return { matchedCategory: null, members: [] };
     }
 
-    // Fetch a real random page strictly from the rolled category
     async function fetchRandomFromCategory(categoryLabel) {
-      const wiki = pickWiki();
-      const { matchedCategory, members } = await fetchCategoryMembers(wiki, categoryLabel);
+      const order = getWikiOrder();
+      let lastError = `No valid non-overview entries found in "${categoryLabel}". Try spinning again.`;
 
-      if (!members || members.length === 0) {
-        throw new Error(`No pages found in ${wiki.name} category "${categoryLabel}". Try spinning again.`);
-      }
+      for (const wiki of order) {
+        try {
+          const { matchedCategory, members } = await fetchCategoryMembers(wiki, categoryLabel);
+          if (!members.length) {
+            lastError = `No valid non-overview entries found in ${wiki.name} "${categoryLabel}".`;
+            continue;
+          }
 
-      // Filter out hub/meta overview pages AND user-excluded entries
-      const validMembers = members.filter(m => isValidEntry(m.title, categoryLabel));
-      if (validMembers.length === 0) {
-        throw new Error(`No valid non-overview entries found in ${wiki.name} "${categoryLabel}". Try spinning again.`);
-      }
+          let available = members.filter(m => !isExcluded(wiki.key, m.title));
+          let usedFallback = false;
+          if (!available.length) {
+            available = members;
+            usedFallback = true;
+          }
 
-      const available = validMembers.filter(m => !isExcluded(wiki.key, m.title));
-      if (available.length === 0) {
-        throw new Error(`All valid items in ${wiki.name} "${categoryLabel}" are currently excluded.`);
-      }
+          const chosen = available[Math.floor(Math.random() * available.length)];
 
-      const chosen = available[Math.floor(Math.random() * available.length)];
+          let categories = [];
+          try {
+            const catParams = new URLSearchParams({
+              action: 'query',
+              format: 'json',
+              origin: '*',
+              pageids: String(chosen.pageid),
+              prop: 'categories',
+              cllimit: '5'
+            });
+            const catRes = await fetch(`${wiki.api}?${catParams.toString()}`);
+            if (catRes.ok) {
+              const catData = await catRes.json();
+              const rawCats = catData?.query?.pages?.[chosen.pageid]?.categories || [];
+              categories = rawCats.map(c => c.title.replace(/^Category:/i, ''));
+            }
+          } catch (_) {}
 
-      // Fetch up to 5 real wiki categories for the chosen page
-      let categories = [];
-      try {
-        const catParams = new URLSearchParams({
-          action: 'query',
-          format: 'json',
-          origin: '*',
-          pageids: String(chosen.pageid),
-          prop: 'categories',
-          cllimit: '5'
-        });
-        const catRes = await fetch(`${wiki.api}?${catParams.toString()}`);
-        if (catRes.ok) {
-          const catData = await catRes.json();
-          const rawCats = catData?.query?.pages?.[chosen.pageid]?.categories || [];
-          categories = rawCats.map(c => c.title.replace(/^Category:/i, ''));
+          return {
+            wikiKey: wiki.key,
+            wikiName: wiki.name,
+            title: chosen.title,
+            url: `${wiki.base}${encodeURIComponent(chosen.title.replace(/ /g, '_'))}`,
+            matchedCategory,
+            categories,
+            usedFallback
+          };
+        } catch (err) {
+          lastError = err.message || lastError;
         }
-      } catch (_) {}
+      }
 
-      return {
-        wikiKey: wiki.key,
-        wikiName: wiki.name,
-        title: chosen.title,
-        url: `${wiki.base}${encodeURIComponent(chosen.title.replace(/ /g, '_'))}`,
-        matchedCategory,
-        categories
-      };
+      throw new Error(lastError);
     }
 
-    // Rapid category shuffle animation that returns the exact category it lands on
-    function runCategoryShuffle(durationMs = 1100) {
+    function runCategoryShuffle(durationMs = 1050) {
       return new Promise(resolve => {
         categoryReel.classList.add('shuffling');
         let idx = 0;
-        let lastCat = REEL_CATEGORIES[0];
         const interval = setInterval(() => {
-          lastCat = REEL_CATEGORIES[Math.floor(Math.random() * REEL_CATEGORIES.length)];
-          categoryReel.textContent = lastCat.toUpperCase();
+          const cat = REEL_CATEGORIES[Math.floor(Math.random() * REEL_CATEGORIES.length)];
+          categoryReel.textContent = cat.toUpperCase();
           playTick(380 + (idx % 6) * 45);
           idx++;
         }, 70);
@@ -726,7 +633,6 @@ function isValidEntry(title, categoryLabel) {
       });
     }
 
-    // Main SPIN flow: 1. Spin category reel -> 2. Pull item strictly from that category
     async function spin() {
       if (isSpinning) return;
       isSpinning = true;
@@ -742,17 +648,13 @@ function isValidEntry(title, categoryLabel) {
       resultSubtitle.textContent = 'Spinning the category reel...';
 
       try {
-        // Step 1: Roll the category first
         const rolledCategory = await runCategoryShuffle(1050);
         resultSubtitle.textContent = `Fetching a real ${rolledCategory} page...`;
 
-        // Step 2: Pull an item strictly from that rolled category
         const page = await fetchRandomFromCategory(rolledCategory);
-
         currentRoll = { ...page, rolledCategory, timestamp: Date.now() };
         const wikiMeta = WIKIS[page.wikiKey];
 
-        // Reveal result
         slotCard.classList.add(wikiMeta.glowClass);
         wikiBadge.textContent = `${page.wikiName} Wiki`;
         wikiBadge.className = `mb-3 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${wikiMeta.badgeClass}`;
@@ -763,24 +665,25 @@ function isValidEntry(title, categoryLabel) {
         resultTitle.classList.add('reveal-pop');
         resultSubtitle.textContent = `Category: ${rolledCategory} (Matched: ${page.matchedCategory})`;
 
+        if (page.usedFallback) {
+          statusMsg.textContent = 'All items in this pool were excluded, so a skipped item was reused.';
+          statusMsg.classList.remove('hidden');
+        }
+
         if (page.categories.length > 0) {
           wikiCategories.innerHTML = page.categories
             .map(c => `<span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700/80 text-xs text-slate-300">${escapeHtml(c)}</span>`)
             .join('');
-        } else {
-          wikiCategories.innerHTML = `<span class="text-xs text-slate-500">No wiki categories listed</span>`;
         }
 
         openWikiBtn.href = page.url;
         resultActions.classList.remove('hidden');
         resultActions.classList.add('flex');
 
-        // Add to history (limit 25)
         historyItems.unshift(currentRoll);
         if (historyItems.length > 25) historyItems.pop();
         saveJSON(STORAGE_HISTORY, historyItems);
         renderHistory();
-
         playRevealChime();
       } catch (err) {
         categoryReel.textContent = 'RETRY';
@@ -859,7 +762,6 @@ function isValidEntry(title, categoryLabel) {
       });
     }
 
-    // Event listeners
     spinBtn.addEventListener('click', spin);
 
     excludeBtn.addEventListener('click', () => {
@@ -900,7 +802,6 @@ function isValidEntry(title, categoryLabel) {
       if (e.target === excludedModal) excludedModal.classList.add('hidden');
     });
 
-    // Init UI on load
     updateSoundUI();
     renderHistory();
     renderExcluded();
