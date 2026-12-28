@@ -354,71 +354,69 @@
     };
 
     // Strict filter to block overview, hub, guide, and disambiguation pages
-   const BLOCKED_TITLE_PATTERNS = [
-  /^events$/i,
-  /^miscellaneous/i,
-  /^misc$/i,
-  /^items$/i,
-  /^weapons$/i,
-  /^accessories$/i,
-  /^armor$/i,
-  /^bosses$/i,
-  /^enemies$/i,
-  /^npcs$/i,
-  /^furniture$/i,
-  /^potions$/i,
-  /^buffs$/i,
-  /^debuffs$/i,
-  /^tools$/i,
-  /^blocks$/i,
-  /^critters$/i,
-  /^drills$/i,
-  /^pickaxes$/i,
-  /^hammers$/i,
-  /^axes$/i,
-  /^chainsaws$/i,
-  /^hamaxes$/i,
-  /^swords$/i,
-  /^broadswords$/i,
-  /^shortswords$/i,
-  /^bows$/i,
-  /^repeaters$/i,
-  /^guns$/i,
-  /^launchers$/i,
-  /^yoyos$/i,
-  /^flails$/i,
-  /^spears$/i,
-  /^boomerangs$/i,
-  /^wings$/i,
-  /^hooks$/i,
-  /^mounts$/i,
-  /^pets$/i,
-  /^minions$/i,
-  /^sentries$/i,
-  /^summoning items$/i,
-  /^list of /i,
-  /^guide:/i,
-  /^historical /i,
-  /\(disambiguation\)$/i,
-];
+const EXACT_HUB_TITLES = new Set([
+  'events',
+  'miscellaneous',
+  'misc',
+  'items',
+  'weapons',
+  'accessories',
+  'armor',
+  'bosses',
+  'enemies',
+  'npcs',
+  'furniture',
+  'potions',
+  'buffs',
+  'debuffs',
+  'tools',
+  'blocks',
+  'critters',
+  'drills',
+  'pickaxes',
+  'hammers',
+  'axes',
+  'chainsaws',
+  'hamaxes',
+  'swords',
+  'broadswords',
+  'shortswords',
+  'bows',
+  'repeaters',
+  'guns',
+  'launchers',
+  'yoyos',
+  'flails',
+  'spears',
+  'boomerangs',
+  'wings',
+  'hooks',
+  'mounts',
+  'pets',
+  'minions',
+  'sentries',
+  'summoning items',
+]);
 
-    function isValidEntry(title, categoryLabel) {
-      if (!title) return false;
-      const lower = title.trim().toLowerCase();
-      const catLower = String(categoryLabel || '').trim().toLowerCase();
+function isValidEntry(title, categoryLabel) {
+  const lower = title.trim().toLowerCase();
+  const catLower = (categoryLabel || '').trim().toLowerCase();
 
-      // Skip exact category-name pages (singular or plural)
-      if (catLower && (lower === catLower || lower === `${catLower}s` || `${lower}s` === catLower)) {
-        return false;
-      }
+  if (!lower) return false;
+  if (EXACT_HUB_TITLES.has(lower)) return false;
+  if (lower === catLower || lower === catLower + 's') return false;
+  if (
+    lower.startsWith('category:') ||
+    lower.startsWith('guide:') ||
+    lower.startsWith('list of ') ||
+    lower.startsWith('historical ') ||
+    lower.endsWith('(disambiguation)')
+  ) {
+    return false;
+  }
 
-      // Skip overview, hub, list, guide, and disambiguation pages
-      if (BLOCKED_TITLE_PATTERNS.some((rx) => rx.test(lower))) {
-        return false;
-      }
-
-      return true;
-    }
+  return true;
+}
 
     const WIKIS = {
       terraria: {
